@@ -176,7 +176,7 @@ void OSPrint::Print(const char *format, ...) {
 
 void OSPrint::VPrint(const char *format, va_list args) {
 #if defined(ANDROID) && !defined(ANDROID_LOG_STDOUT)
-  __android_log_vprint(ANDROID_LOG_INFO, ANDROID_LOG_TAG, format, args);
+  vprintf(format, args);
 #else
   vprintf(format, args);
 #endif
